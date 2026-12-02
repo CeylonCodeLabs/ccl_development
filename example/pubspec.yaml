@@ -4,7 +4,8 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: '>=3.4.1 <4.0.0'
+  sdk: '>=3.6.0 <4.0.0'
+  flutter: '>=3.27.0'
 
 dependencies:
   flutter:
@@ -22,23 +23,24 @@ dependencies:
   ccl_services:
     path: ../packages/ccl_services
 
-  stacked: ^3.4.4
+  stacked: ^3.5.0
   stacked_services: ^1.6.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
-  build_runner: ^2.4.14
-  mockito: ^5.4.5
-  stacked_generator: ^1.6.1
-  flutter_arb_translator: ^1.0.15
-  dependency_validator: ^4.1.2
+  flutter_lints: ^6.0.0
+  build_runner: ^2.16.2
+  mockito: ^5.8.1
+  stacked_generator: ^2.0.4
+  flutter_arb_translator: ^1.0.29
+  dependency_validator: ^5.1.0
 
 dependency_overrides:
+  ccl_core:
+    path: ../packages/ccl_core
   ccl_services:
     path: ../packages/ccl_services
-  intl: ^0.20.1
 
 flutter:
   uses-material-design: true
