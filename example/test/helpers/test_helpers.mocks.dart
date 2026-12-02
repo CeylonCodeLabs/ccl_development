@@ -776,6 +776,51 @@ class MockAppSecureStorageService extends _i1.Mock
       ) as _i3.FlutterSecureStorage);
 
   @override
+  _i2.SSObject<T> createObject<T>(String? key) => (super.noSuchMethod(
+        Invocation.method(
+          #createObject,
+          [key],
+        ),
+        returnValue: _FakeSSObject_0<T>(
+          this,
+          Invocation.method(
+            #createObject,
+            [key],
+          ),
+        ),
+        returnValueForMissingStub: _FakeSSObject_0<T>(
+          this,
+          Invocation.method(
+            #createObject,
+            [key],
+          ),
+        ),
+      ) as _i2.SSObject<T>);
+
+  @override
+  H register<H extends _i2.SecureStorageHelper<dynamic>>(H? helper) =>
+      (super.noSuchMethod(
+        Invocation.method(
+          #register,
+          [helper],
+        ),
+        returnValue: _i6.dummyValue<H>(
+          this,
+          Invocation.method(
+            #register,
+            [helper],
+          ),
+        ),
+        returnValueForMissingStub: _i6.dummyValue<H>(
+          this,
+          Invocation.method(
+            #register,
+            [helper],
+          ),
+        ),
+      ) as H);
+
+  @override
   _i8.Future<void> init() => (super.noSuchMethod(
         Invocation.method(
           #init,

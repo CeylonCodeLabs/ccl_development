@@ -1,5 +1,4 @@
 import 'package:example/generated/l10n.dart';
-import 'package:example/services/app_localization_service.dart';
 import 'package:flutter/material.dart';
 import 'package:example/app/app.bottomsheets.dart';
 import 'package:example/app/app.dialogs.dart';
@@ -23,30 +22,29 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CCLLocalization(
-      childBuilder: (BuildContext context) => CCLUiConfigurator(
-        settings: CCLUiSettings(
-          backgroundProgressSettings: BackgroundProgressSettings(
-            backgroundColor: context.colors.surface.withValues(alpha: 0.3),
-          )
+      childBuilder: (BuildContext context) => MaterialApp(
+        initialRoute: Routes.startupView,
+        onGenerateRoute: StackedRouter().onGenerateRoute,
+        navigatorKey: StackedService.navigatorKey,
+        navigatorObservers: [
+          StackedService.routeObserver,
+        ],
+        locale: CCLLocalization.of(context).locale,
+        localizationsDelegates: const [
+          S.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: S.delegate.supportedLocales,
+        builder: (context, child) => CCLUiConfigurator(
+          settings: CCLUiSettings(
+            backgroundProgressSettings: BackgroundProgressSettings(
+              backgroundColor: context.colors.surface.withValues(alpha: 0.3),
+            ),
+          ),
+          builder: (_) => child ?? const SizedBox.shrink(),
         ),
-        builder: (context) {
-          return MaterialApp(
-            initialRoute: Routes.startupView,
-            onGenerateRoute: StackedRouter().onGenerateRoute,
-            navigatorKey: StackedService.navigatorKey,
-            navigatorObservers: [
-              StackedService.routeObserver,
-            ],
-            locale: locator.get<AppLocalizationService>().locale,
-            localizationsDelegates: const [
-              S.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
-            supportedLocales: S.delegate.supportedLocales,
-          );
-        },
       ),
     );
   }

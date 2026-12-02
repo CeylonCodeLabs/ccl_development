@@ -27,21 +27,13 @@ Future<void> setupLocator(
       environment: environment, environmentFilter: environmentFilter);
 
 // Register dependencies
-  final secureStorageService = SecureStorageService();
-  await secureStorageService.init();
-  locator.registerSingleton(secureStorageService);
-
-  final localizationService = LocalizationService();
-  await localizationService.init();
-  locator.registerSingleton(localizationService);
-
   final appSecureStorageService = AppSecureStorageService();
   await appSecureStorageService.init();
-  locator.registerSingleton(appSecureStorageService);
+  locator.registerSingleton<SecureStorageService>(appSecureStorageService);
 
   final appLocalizationService = AppLocalizationService();
   await appLocalizationService.init();
-  locator.registerSingleton(appLocalizationService);
+  locator.registerSingleton<LocalizationService>(appLocalizationService);
 
   final notificationService = NotificationService();
   await notificationService.init();

@@ -1,3 +1,4 @@
+import 'package:ccl_services/ccl_services.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 import 'package:example/app/app.locator.dart';
@@ -76,16 +77,16 @@ MockDialogService getAndRegisterDialogService() {
 }
 
 MockAppSecureStorageService getAndRegisterAppSecureStorageService() {
-  _removeRegistrationIfExists<AppSecureStorageService>();
+  _removeRegistrationIfExists<SecureStorageService>();
   final service = MockAppSecureStorageService();
-  locator.registerSingleton<AppSecureStorageService>(service);
+  locator.registerSingleton<SecureStorageService>(service);
   return service;
 }
 
 MockAppLocalizationService getAndRegisterAppLocalizationService() {
-  _removeRegistrationIfExists<AppLocalizationService>();
+  _removeRegistrationIfExists<LocalizationService>();
   final service = MockAppLocalizationService();
-  locator.registerSingleton<AppLocalizationService>(service);
+  locator.registerSingleton<LocalizationService>(service);
   return service;
 }
 // @stacked-mock-create

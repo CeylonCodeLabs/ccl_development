@@ -16,10 +16,14 @@ import 'package:example/services/app_localization_service.dart';
     // @stacked-route
   ],
   dependencies: [
-    InitializableSingleton(classType: SecureStorageService),
-    InitializableSingleton(classType: LocalizationService),
-    InitializableSingleton(classType: AppSecureStorageService),
-    InitializableSingleton(classType: AppLocalizationService),
+    InitializableSingleton(
+      classType: AppSecureStorageService,
+      asType: SecureStorageService,
+    ),
+    InitializableSingleton(
+      classType: AppLocalizationService,
+      asType: LocalizationService,
+    ),
     InitializableSingleton(classType: NotificationService),
     LazySingleton(classType: BottomSheetService),
     LazySingleton(classType: DialogService),
