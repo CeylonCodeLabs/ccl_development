@@ -1,3 +1,6 @@
+[submodule "packages/ccl_core"]
+	path = packages/ccl_core
+	url = https://github.com/CeylonCodeLabs/ccl_core
 [submodule "packages/ccl_data"]
 	path = packages/ccl_data
 	url = https://github.com/CeylonCodeLabs/ccl_data
